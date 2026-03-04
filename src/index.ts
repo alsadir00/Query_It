@@ -1,4 +1,4 @@
-import { prisma } from "./db/db";
+import { prisma } from "./core/db/db";
 
 async function main() {
   // Create Company
