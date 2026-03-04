@@ -24,19 +24,21 @@ model Company {
 model Department {
   id          String        @id @default(uuid())
   name        String
-  companyId   String
-  company     Company       @relation(fields: [companyId], references: [id])
-  memberships Membership[]
+  users User[]
   createdAt   DateTime      @default(now())
 }
 
 model User {
-  id          String        @id @default(uuid())
-  email       String        @unique
-  name        String
-  status      UserStatus    @default(ACTIVE)
-  memberships Membership[]
-  createdAt   DateTime      @default(now())
+  id            String        @id @default(uuid())
+  email         String        @unique
+  password      String
+  fname       String
+  lname       String
+  status        UserStatus    @default(PENDING)
+  memberships   Membership[]
+  emailVerified Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 }
 
 model Membership {
@@ -61,4 +63,6 @@ enum Role {
 enum UserStatus {
   ACTIVE
   SUSPENDED
+  PENDING
+  DELETED
 }
