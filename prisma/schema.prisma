@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Company {
+  id          String       @id @default(uuid())
+  name        String
+  departments Department[]
+  createdAt   DateTime     @default(now())
+}
+
+model Department {
+  id          String        @id @default(uuid())
+  name        String
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id])
+  memberships Membership[]
+  createdAt   DateTime      @default(now())
+}
+
+model User {
+  id          String        @id @default(uuid())
+  email       String        @unique
+  name        String
+  status      UserStatus    @default(ACTIVE)
+  memberships Membership[]
+  createdAt   DateTime      @default(now())
+}
+
+model Membership {
+  id            String       @id @default(uuid())
+  userId        String
+  departmentId  String
+  role          Role
+  user          User         @relation(fields: [userId], references: [id])
+  department    Department   @relation(fields: [departmentId], references: [id])
+  createdAt     DateTime     @default(now())
+
+  @@unique([userId, departmentId])
+}
+
+enum Role {
+  DEPARTMENT_ADMIN
+  BROKER
+  EMPLOYEE
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
