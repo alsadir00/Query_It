@@ -6,13 +6,13 @@ import { prisma } from "../../core/db/db";
 export class UserRepository {
 
     //  create user
-    async createUser(email: string, fname: string , lname: string , password: string){
+    async createUser(data: {email: string, fname: string , lname: string , password: string}){
         return await prisma.user.create({
             data: {
-                email,
-                fname,
-                lname,
-                password
+                email: data.email,
+                fname: data.fname,
+                lname: data.lname,
+                password : data.password
             }
         })
     }
