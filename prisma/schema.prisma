@@ -24,7 +24,12 @@ model Company {
 model Department {
   id          String        @id @default(uuid())
   name        String
-  users User[]
+
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id])
+
+  memberships Membership[]
+
   createdAt   DateTime      @default(now())
 }
 
@@ -32,8 +37,8 @@ model User {
   id            String        @id @default(uuid())
   email         String        @unique
   password      String
-  fname       String
-  lname       String
+  fname         String
+  lname         String
   status        UserStatus    @default(PENDING)
   memberships   Membership[]
   emailVerified Boolean       @default(false)
@@ -43,11 +48,15 @@ model User {
 
 model Membership {
   id            String       @id @default(uuid())
+
   userId        String
   departmentId  String
+
   role          Role
+
   user          User         @relation(fields: [userId], references: [id])
   department    Department   @relation(fields: [departmentId], references: [id])
+
   createdAt     DateTime     @default(now())
 
   @@unique([userId, departmentId])
